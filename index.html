@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid List View Toggle UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>GRID LIST VIEW TOGGLE UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+<section class="demo">
+<h2>BASIC GRID LIST VIEW</h2>
+<div class="basic-card">
+  <div class="section-head"><strong>Categories</strong>
+    <div class="basic-toggle" role="group" aria-label="Basic category layout">
+      <button class="basic-view active" data-layout="grid" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button class="basic-view" data-layout="list" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/></svg></button>
+    </div>
+  </div>
+  <div class="category-grid basic-grid" id="basicGrid">
+    <article class="category-item"><span class="category-icon laptop"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="12" rx="1.5"/><path d="M3 19h18l-2-3H5z"/></svg></span><strong>Laptops</strong></article>
+    <article class="category-item"><span class="category-icon mobile"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><strong>Mobiles</strong></article>
+  </div>
+</div>
+</section>
+
+<section class="demo premium-demo">
+<h2>PREMIUM GRID LIST VIEW</h2>
+<div class="premium-card">
+  <div class="section-head"><strong>Categories</strong>
+    <div class="premium-toggle" id="premiumToggle" role="group" aria-label="Premium category layout">
+      <span class="toggle-indicator" id="toggleIndicator"></span>
+      <button class="view-btn active" data-layout="grid" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+      <button class="view-btn" data-layout="list" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/></svg></button>
+    </div>
+  </div>
+  <div class="category-grid premium-grid" id="premiumGrid">
+    <article class="category-item"><span class="category-icon laptop"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="12" rx="1.5"/><path d="M3 19h18l-2-3H5z"/></svg></span><strong>Laptops</strong></article>
+    <article class="category-item"><span class="category-icon mobile"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></span><strong>Mobiles</strong></article>
+  </div>
+</div>
+</section>
+
+<section class="code-grid" aria-label="Readable code extracted from video">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;button class="view-btn" data-view="grid"&gt;
+  &lt;i data-lucide="grid-2x2"&gt;&lt;/i&gt;
+&lt;/button&gt;
+&lt;button class="view-btn" data-view="list"&gt;
+  &lt;i data-lucide="list"&gt;&lt;/i&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="category-grid premium-grid"&gt;
+  &lt;article class="category-item"&gt;&lt;/article&gt;
+&lt;/div&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-toggle .view-btn</em> {
+  width: 48px;
+  height: 42px;
+}
+
+<em>.category-grid</em> {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  transition: grid-template-columns .45s ease, gap .45s ease;
+}
+
+<em>.category-grid.list</em> {
+  grid-template-columns: 1fr;
+}</code></pre></div>
+<div class="code-window js-code"><div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div><pre><code>function setView(view, grid, buttons) {
+  grid.classList.toggle("list", view === "list");
+  buttons.forEach(button =&gt; {
+    const active = button.dataset.layout === view;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+}</code></pre></div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
